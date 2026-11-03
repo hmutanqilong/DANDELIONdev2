@@ -1,0 +1,10 @@
+^README\.Rmd$
+^README\.html$
+^data-raw($|/)
+^\.git$
+^\.Rproj\.user$
+
+^test_datasets_and_code$
+^[.]validation$
+^docs/superpowers$
+^validation$

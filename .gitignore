@@ -1,0 +1,12 @@
+data-raw/cache/
+README.html
+*.tar.gz
+*.Rcheck/
+.Rhistory
+.RData
+
+test_datasets_and_code/
+.validation/
+src/*.o
+src/*.dll
+src/*.so

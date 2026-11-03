@@ -1,0 +1,29 @@
+DANDELIONdev: origin and modification notice
+============================================
+
+Original software: DANDELION
+Original R implementation: Peixin Tian
+Original source: https://github.com/mxxptian/DANDELION
+Original copyright notice: Copyright (C) 2025 Peixin Tian.
+License: GNU General Public License, version 3 (GPL-3.0).
+The complete upstream license is retained in the repository's LICENSE file.
+
+DANDELIONdev is a modified derivative maintained and extended by Qilong Tan
+in the Liu Lab, University of Chicago.
+Modification notice dated 2026-11-02:
+- Refactored the staged GENE/SNP workflow and added annotation, locus grouping,
+  gene-chain extraction, parallel execution, and input validation.
+- Added an implementation of published M-DACT using HDMT null-proportion
+  estimation, composite-null calibration, and per-exposure q-values.
+- Added reusable FDR thresholds and DACT boundary-handling fixes.
+See NEWS.md and the Git history for the detailed change record.
+
+M-DACT, HDMT, and DACT are credited to their respective method authors.
+See the README method references. HDMT is an external optional dependency;
+its own license and authorship remain unchanged.
+
+Attribution and license were checked against upstream commit
+f471153bfa3c0069cd68a67565000889c7cdf5d1 on 2026-11-02.
+This identifies the audited upstream snapshot, not a claim that all code was
+originally imported from that commit. The exact initial import revision has
+not been established.
