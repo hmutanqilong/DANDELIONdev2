@@ -127,3 +127,16 @@ The Linux workflow in .github/workflows/R-CMD-check.yaml checks core
 installation and tests on GitHub Actions. It does not install PLINK or the
 full optional GBAT dependency set; the full GBAT numerical comparison above
 was performed locally on Windows. Remote workflow status is recorded at release.
+## Publication status
+
+Local implementation, source archive, Windows checks and review are complete.
+Creating and pushing to the private GitHub repository
+hmutanqilong/DANDELIONdev2 was blocked by automatic approval review, which
+requires explicit approval of this destination and source payload.
+The publication command did not execute. Linux CI has not run.
+The intended payload is the tracked package source, documentation, tests and
+public synthetic fixtures; ignored local validation outputs and real inputs
+are excluded.
+
+Checked source archive: .validation/artifacts/DANDELIONdev2_0.2.0.tar.gz.
+SHA-256: 62150F563923232213052CE7D20E568A4DC1B67747808C41378CE51005F4B06F.

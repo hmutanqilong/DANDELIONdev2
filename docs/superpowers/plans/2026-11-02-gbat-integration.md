@@ -54,4 +54,5 @@ Files: validation/run_gbat_validation.R, README.md, .github/workflows/R-CMD-chec
 - [x] Exercise synthetic full-universe DACT/MDACT and inherited regression data; no required discoveries on toy data.
 - [x] Check Windows install, PSOCK and R CMD check; add Linux core test CI.
 - [x] Fresh whole-branch review, resolve important findings with regression tests.
-- [ ] Verify original source hashes/status unchanged; commit, create private repository and push only approved files.
+- [x] Verify original source hashes/status unchanged and commit the verified implementation.
+- [ ] Create the private GitHub repository, push the approved files and verify Linux CI. Automatic approval review blocked publication pending explicit destination/payload approval.
