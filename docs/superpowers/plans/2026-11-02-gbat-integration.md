@@ -25,33 +25,33 @@
 
 ## Task 1: independent package identity
 Files: DESCRIPTION, R/RcppExports.R, src/RcppExports.cpp, namespace references, tests.
-- [ ] Rename runtime package references, regenerate Rcpp exports and roxygen docs.
-- [ ] Add first-stage dependencies to Suggests and Jinghui attribution.
-- [ ] Build/install into .validation/library and run all inherited tests.
-- [ ] Compare old/new DACT and MDACT outputs in SNP and GENE modes; commit.
+- [x] Rename runtime package references, regenerate Rcpp exports and roxygen docs.
+- [x] Add first-stage dependencies to Suggests and Jinghui attribution.
+- [x] Build/install into .validation/library and run all inherited tests.
+- [x] Compare old/new DACT and MDACT outputs in SNP and GENE modes; commit.
 
 ## Task 2: GBAT boundaries and stage 1
 Files: R/gbat*.R, tests/testthat/test-gbat.R.
 Interfaces: run_gbat retains upstream parameter names; gene_info uses Chromosome/start/end plus gene_col and tss (or strand).
 Returns: expr, gene_info, svs, blup_results, p_trans (named chromosome list), h2g, pearson_r, diagnostics, parameters.
-- [ ] Add failing tests for alignment, TSS, empty dimensions, fitting failures and format-independent gene IDs.
-- [ ] Import pinned GBAT modules, retain normal statistical operations; add input contracts and checked PLINK invocation.
-- [ ] Remove h2 fallback, silent exceptions and stale SVA reuse; report per-gene failures explicitly.
-- [ ] Return complete matrices and QC and write reproducible results; run tests and commit.
+- [x] Add failing tests for alignment, TSS, empty dimensions, fitting failures and format-independent gene IDs.
+- [x] Import pinned GBAT modules, retain normal statistical operations; add input contracts and checked PLINK invocation.
+- [x] Remove h2 fallback, silent exceptions and stale SVA reuse; report per-gene failures explicitly.
+- [x] Return complete matrices and QC and write reproducible results; run tests and commit.
 
 ## Task 3: format conversion
 Files: R/gbat_input.R, tests/testthat/test-gbat-input.R.
 Interface: as_dandelion_input(x, gene_info=NULL, gene_id_col=NULL, h2g=NULL, pearson_r=NULL).
 x is a run_gbat result, named list of per-chromosome matrices, or output directory.
 Returns p_trans, gene_info, gene_id_col, periph_candidates, periph_mode="GENE", audit.
-- [ ] Test matrix orientation/reordering, QC filtering, missing QC, duplicate IDs, invalid P, all-NA and zero-column cases.
-- [ ] Align by IDs, preserve NA and complete target universe, verify shared genome build when declared.
-- [ ] Demonstrate explicit dandelion call with separate burden input; run tests and commit.
+- [x] Test matrix orientation/reordering, QC filtering, missing QC, duplicate IDs, invalid P, all-NA and zero-column cases.
+- [x] Align by IDs, preserve NA and complete target universe, verify shared genome build when declared.
+- [x] Demonstrate explicit dandelion call with separate burden input; run tests and commit.
 
 ## Task 4: integration evidence and release
 Files: validation/run_gbat_validation.R, README.md, .github/workflows/R-CMD-check.yaml.
-- [ ] Run real upstream example PLINK/SVA/BLUP/trans with simulated burden; compare successful paths to pinned upstream.
-- [ ] Exercise synthetic full-universe DACT/MDACT and inherited regression data; no required discoveries on toy data.
-- [ ] Check Windows install, PSOCK and R CMD check; add Linux core test CI.
-- [ ] Fresh whole-branch review, resolve important findings with regression tests.
+- [x] Run real upstream example PLINK/SVA/BLUP/trans with simulated burden; compare successful paths to pinned upstream.
+- [x] Exercise synthetic full-universe DACT/MDACT and inherited regression data; no required discoveries on toy data.
+- [x] Check Windows install, PSOCK and R CMD check; add Linux core test CI.
+- [x] Fresh whole-branch review, resolve important findings with regression tests.
 - [ ] Verify original source hashes/status unchanged; commit, create private repository and push only approved files.
