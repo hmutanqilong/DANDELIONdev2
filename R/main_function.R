@@ -124,8 +124,8 @@
 #' @seealso [dandelion()], [update_fdr()]
 #' @examples
 #' \dontrun{
-#' data(toy_gene_example, package = "DANDELIONdev")
-#' data(gene_position_hg19, package = "DANDELIONdev")
+#' data(toy_gene_example, package = "DANDELIONdev2")
+#' data(gene_position_hg19, package = "DANDELIONdev2")
 #'
 #' step1_gene <- med_gene(
 #'   p_trans = toy_gene_example$p_trans,
@@ -162,7 +162,7 @@ med_gene <- function(
     ...
 ) {
   if (!exists(".validate_p_trans", mode = "function")) {
-    stop("Internal helper functions are unavailable; reinstall DANDELIONdev.")
+    stop("Internal helper functions are unavailable; reinstall DANDELIONdev2.")
   }
 
   method <- match.arg(method)
@@ -1041,8 +1041,8 @@ calc_pair_gene <- function(
  #'
  #' @examples
  #' \dontrun{
- #' data(toy_gene_example, package = "DANDELIONdev")
- #' data(gene_position_hg19, package = "DANDELIONdev")
+ #' data(toy_gene_example, package = "DANDELIONdev2")
+ #' data(gene_position_hg19, package = "DANDELIONdev2")
  #'
  #' step1_gene <- med_gene(
  #'   p_trans = toy_gene_example$p_trans,

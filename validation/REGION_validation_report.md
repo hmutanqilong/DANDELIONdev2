@@ -1,4 +1,4 @@
-# DANDELIONdev 0.1.4 region 验证
+# DANDELIONdev2 0.1.4 region 验证
 
 本次仅改变 region 的合并规则。使用当前上游 DANDELION 的区间间隔规则：同一染色体内按起点排序，下一个基因起点不超过当前区域最右端 + loci_window 时合并，并更新区域最右端。默认 500 kb，包含边界，支持传递合并；区域总跨度可以超过 500 kb。
 
@@ -24,7 +24,7 @@ pairs、DPG 数量及所有非 region 字段均未变化。原结果未覆盖；
 - 完整本地测试：168 项断言通过，0 失败、0 错误、0 跳过；覆盖长基因、嵌套基因、链式合并、恰好 500 kb 与多 1 bp 的边界、不同染色体、参考表乱序和输出格式。新增测试在旧版本先观察到预期失败。
 - R CMD check：0 errors、0 warnings、2 notes。Notes 为 Windows 环境缺少可选 pbmcapply，以及包内数据导致安装大小 5.3 MB。
 - 独立代码审查无发现。
-- 源码包：`DANDELIONdev_0.1.4.tar.gz`；Windows 安装包：`.validation/results/DANDELIONdev_0.1.4.zip`。仅安装于隔离验证库，系统 R 包未替换。
+- 源码包：`DANDELIONdev2_0.1.4.tar.gz`；Windows 安装包：`.validation/results/DANDELIONdev2_0.1.4.zip`。仅安装于隔离验证库，系统 R 包未替换。
 
 在仓库根目录运行：
 
@@ -37,7 +37,7 @@ pairs、DPG 数量及所有非 region 字段均未变化。原结果未覆盖；
 日常使用安装后的 0.1.4，直接用原始统计结果重新注释即可：
 
 ```r
-library(DANDELIONdev)
+library(DANDELIONdev2)
 med_assoc_anno <- annotation_gene(med_assoc$calc_pair, gene_info = gencode,
                                 gene_id_col = "gene_id", symbol_col = "gene_name")
 gene_pairs <- med_assoc_anno$gene_pair_annotated

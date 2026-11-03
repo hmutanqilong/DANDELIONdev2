@@ -12,7 +12,7 @@ Rcpp::Rostream<false>& Rcpp::Rcerr = Rcpp::Rcpp_cerr_get();
 
 // mdact_f00
 NumericVector mdact_f00(NumericVector ts, double a, double b, double c);
-RcppExport SEXP _DANDELIONdev_mdact_f00(SEXP tsSEXP, SEXP aSEXP, SEXP bSEXP, SEXP cSEXP) {
+RcppExport SEXP _DANDELIONdev2_mdact_f00(SEXP tsSEXP, SEXP aSEXP, SEXP bSEXP, SEXP cSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -26,7 +26,7 @@ END_RCPP
 }
 // mdact_marginal
 NumericVector mdact_marginal(NumericVector ts, NumericVector input, double a, double b, double c);
-RcppExport SEXP _DANDELIONdev_mdact_marginal(SEXP tsSEXP, SEXP inputSEXP, SEXP aSEXP, SEXP bSEXP, SEXP cSEXP) {
+RcppExport SEXP _DANDELIONdev2_mdact_marginal(SEXP tsSEXP, SEXP inputSEXP, SEXP aSEXP, SEXP bSEXP, SEXP cSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -41,12 +41,12 @@ END_RCPP
 }
 
 static const R_CallMethodDef CallEntries[] = {
-    {"_DANDELIONdev_mdact_f00", (DL_FUNC) &_DANDELIONdev_mdact_f00, 4},
-    {"_DANDELIONdev_mdact_marginal", (DL_FUNC) &_DANDELIONdev_mdact_marginal, 5},
+    {"_DANDELIONdev2_mdact_f00", (DL_FUNC) &_DANDELIONdev2_mdact_f00, 4},
+    {"_DANDELIONdev2_mdact_marginal", (DL_FUNC) &_DANDELIONdev2_mdact_marginal, 5},
     {NULL, NULL, 0}
 };
 
-RcppExport void R_init_DANDELIONdev(DllInfo *dll) {
+RcppExport void R_init_DANDELIONdev2(DllInfo *dll) {
     R_registerRoutines(dll, NULL, CallEntries, NULL, NULL);
     R_useDynamicSymbols(dll, FALSE);
 }

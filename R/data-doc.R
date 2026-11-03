@@ -2,7 +2,7 @@
 #'
 #' A package dataset containing analysis-ready gene coordinates derived from
 #' GENCODE v19. The table keeps autosomal genes only and is intended for use as
-#' the `gene_info` input in DANDELIONdev workflows.
+#' the `gene_info` input in DANDELIONdev2 workflows.
 #'
 #' `gene_ID` is the recommended column for stable identifier-based matching.
 #' The `gene_name` column is provided for readability but is not guaranteed to
@@ -26,7 +26,7 @@ NULL
 #'
 #' A package dataset containing analysis-ready gene coordinates derived from
 #' GENCODE v26. The table keeps autosomal genes only and is intended for use as
-#' the `gene_info` input in DANDELIONdev workflows.
+#' the `gene_info` input in DANDELIONdev2 workflows.
 #'
 #' `gene_ID` is the recommended column for stable identifier-based matching.
 #' The `gene_name` column is provided for readability but is not guaranteed to

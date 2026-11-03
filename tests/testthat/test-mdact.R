@@ -41,9 +41,9 @@ test_that("MDACT preserves score, calibrated P and q through both annotation mod
 })
 
 test_that("MDACT null limits, symmetry and CDF projection are correct", {
-  cdf <- getFromNamespace(".mdact_cdf", "DANDELIONdev")
-  project <- getFromNamespace(".mdact_monotone_cdf", "DANDELIONdev")
-  fit <- getFromNamespace(".mdact_fit", "DANDELIONdev")
+  cdf <- getFromNamespace(".mdact_cdf", "DANDELIONdev2")
+  project <- getFromNamespace(".mdact_monotone_cdf", "DANDELIONdev2")
+  fit <- getFromNamespace(".mdact_fit", "DANDELIONdev2")
   set.seed(9); a <- runif(100); b <- runif(100); tt <- c(0, 1e-8, .01, .2, .9, 1)
   for (w in list(c(alpha10=0,alpha01=0,alpha00=1), c(alpha10=1,alpha01=0,alpha00=0),
                  c(alpha10=0,alpha01=1,alpha00=0))) expect_equal(cdf(tt,a,b,w),tt,tolerance=1e-10)
@@ -71,8 +71,8 @@ test_that("MDACT PSOCK matches serial", {
   expect_equal(serial$med_result, parallel$med_result)
 })
 test_that("analytic integrals agree with independent numerical integration", {
-  f00 <- getFromNamespace("mdact_f00", "DANDELIONdev")
-  marginal <- getFromNamespace("mdact_marginal", "DANDELIONdev")
+  f00 <- getFromNamespace("mdact_f00", "DANDELIONdev2")
+  marginal <- getFromNamespace("mdact_marginal", "DANDELIONdev2")
   reference <- function(t, a, b, c) {
     integrand <- function(v) ifelse(t < (a+b)*v+c*v^2,
       pmin(1,pmax(0,(t-b*v-c*v^2)/a)),

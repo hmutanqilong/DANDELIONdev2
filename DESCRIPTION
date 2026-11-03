@@ -1,14 +1,16 @@
-Package: DANDELIONdev
+Package: DANDELIONdev2
 Type: Package
-Title: Identification of Candidate Disease Proximal Genes Using Trans-Regulatory Effects
-Version: 0.1.4
+Title: Genetic Trans-Association and Mediation for Disease Gene Prioritization
+Version: 0.2.0
 Depends:
     R (>= 4.4.1)
 Authors@R: c(
     person(given = "Qilong", family = "Tan", email = "qltan.genstats@gmail.com", role = c("aut", "cre")),
+    person(given = "Jinghui", family = "Li", role = "aut", comment = "Author of the integrated GBAT R implementation"),
     person(given = "Peixin", family = "Tian", role = "aut", comment = "Author of the original DANDELION R implementation")
     )
-Description: Refactored implementation of the DANDELION mediation framework for
+Description: Integrates gene-based trans-association testing using cross-validated
+    cis-genetic expression predictions with the DANDELION mediation framework for
     prioritizing candidate disease proximal genes from trans-regulatory signals
     and gene-level burden statistics.
 License: GPL-3
@@ -18,12 +20,19 @@ Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.3
 Imports:
     Rcpp,
+    dplyr,
     parallel,
     qvalue,
     stats,
     utils
 LinkingTo: Rcpp
 Suggests:
+    limma,
+    RNOmni,
+    phenix,
+    sva,
+    SmartSVA,
+    msm,
     HDMT (>= 1.0.5),
     data.table,
     knitr,

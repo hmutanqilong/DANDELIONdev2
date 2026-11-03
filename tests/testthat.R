@@ -1,4 +1,4 @@
 library(testthat)
-library(DANDELIONdev)
+library(DANDELIONdev2)
 
-test_check("DANDELIONdev")
+test_check("DANDELIONdev2")

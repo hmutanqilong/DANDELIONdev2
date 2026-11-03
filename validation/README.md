@@ -1,6 +1,6 @@
 # GENE validation
 
-Run from the DANDELIONdev repository root. Input files remain in
+Run from the DANDELIONdev2 repository root. Input files remain in
 test_datasets_and_code/gene_level; outputs go to .validation/results/gene_level.
 
 The runner uses the 1,295 exposures saved in the supplied original result.
@@ -35,11 +35,11 @@ The SNP real-data follow-up is complete at FDR 0.05; see SNP_README.md and SNP_v
 
 ~~~r
 .libPaths(c(
-  "F:/Tql/Project/Core_Gene_Investigation/DANDELIONdev/.validation/final-library",
-  "F:/Tql/Project/Core_Gene_Investigation/DANDELIONdev/.validation/library",
+  "F:/Tql/Project/Core_Gene_Investigation/DANDELIONdev2/.validation/final-library",
+  "F:/Tql/Project/Core_Gene_Investigation/DANDELIONdev2/.validation/library",
   .libPaths()
 ))
-library(DANDELIONdev)
+library(DANDELIONdev2)
 
 fit <- readRDS(".validation/results/gene_level/mdact_result.rds")
 fit_005 <- update_fdr(fit, target_fdr = 0.05)

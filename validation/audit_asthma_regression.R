@@ -1,10 +1,10 @@
 # Audit completed Asthma reruns against their corresponding historical results.
-.libPaths(c('DANDELIONdev/.validation/asthma-library', 'DANDELIONdev/.validation/library', .libPaths()))
-library(DANDELIONdev)
+.libPaths(c('DANDELIONdev2/.validation/asthma-library', 'DANDELIONdev2/.validation/library', .libPaths()))
+library(DANDELIONdev2)
 library(data.table)
 library(dplyr)
 data.table::setDTthreads(1)
-out <- 'DANDELIONdev/.validation/results/asthma_regression_20261102'
+out <- 'DANDELIONdev2/.validation/results/asthma_regression_20261102'
 runs <- readRDS(file.path(out, 'manifest.rds'))
 input <- readRDS(file.path(out, 'inputs.rds'))
 args <- commandArgs(trailingOnly = TRUE)

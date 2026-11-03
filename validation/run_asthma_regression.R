@@ -1,16 +1,16 @@
 # Run from the project root after installing the working tree into .validation/asthma-library.
-.libPaths(c('DANDELIONdev/.validation/asthma-library', 'DANDELIONdev/.validation/library', .libPaths()))
-library(DANDELIONdev)
+.libPaths(c('DANDELIONdev2/.validation/asthma-library', 'DANDELIONdev2/.validation/library', .libPaths()))
+library(DANDELIONdev2)
 library(data.table)
 library(dplyr)
 data.table::setDTthreads(1)
 root <- normalizePath('.', winslash = '/')
-repo <- file.path(root, 'DANDELIONdev')
+repo <- file.path(root, 'DANDELIONdev2')
 base <- file.path(root, 'DACT_confirm')
 out <- file.path(repo, '.validation/results/asthma_regression_20261102')
 dir.create(out, recursive = TRUE, showWarnings = FALSE)
-stopifnot(as.character(packageVersion('DANDELIONdev')) == '0.1.4',
-          grepl('asthma-library', find.package('DANDELIONdev'), fixed = TRUE))
+stopifnot(as.character(packageVersion('DANDELIONdev2')) == '0.1.4',
+          grepl('asthma-library', find.package('DANDELIONdev2'), fixed = TRUE))
 phase <- commandArgs(trailingOnly = TRUE)[1]
 input_file <- file.path(out, 'inputs.rds')
 manifest_file <- file.path(out, 'manifest.rds')
@@ -53,7 +53,7 @@ if (phase == 'prepare') {
   hashes <- tools::md5sum(c(inputs, list.files(file.path(repo, 'R'), full.names = TRUE)))
   fwrite(data.frame(file = names(hashes), md5 = unname(hashes)), file.path(out, 'provenance.tsv'), sep = '\t')
   writeLines(capture.output(sessionInfo()), file.path(out, 'sessionInfo.txt'))
-  writeLines(system2('git', c('-C', 'DANDELIONdev', 'diff', '--', 'R'), stdout = TRUE), file.path(out, 'working_tree.patch'))
+  writeLines(system2('git', c('-C', 'DANDELIONdev2', 'diff', '--', 'R'), stdout = TRUE), file.path(out, 'working_tree.patch'))
   cat('PREPARED', dim(p), 'max gene span', max(genes$end - genes$start), '\n')
   quit(save = 'no')
 }
@@ -98,7 +98,7 @@ cl <- parallel::makeCluster(workers, outfile = file.path(out, paste0(phase, '_wo
 tryCatch({
   parallel::clusterCall(cl, function(paths, genes, burdens) {
     .libPaths(paths)
-    library(DANDELIONdev)
+    library(DANDELIONdev2)
     assign('asthma_input', list(genes = genes, burdens = burdens), envir = .GlobalEnv)
     NULL
   }, .libPaths(), input$genes, input$burdens)

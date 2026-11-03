@@ -12,7 +12,7 @@ GENCODE human release 19, comprehensive gene annotation.
 \description{
 A package dataset containing analysis-ready gene coordinates derived from
 GENCODE v19. The table keeps autosomal genes only and is intended for use as
-the \code{gene_info} input in DANDELIONdev workflows.
+the \code{gene_info} input in DANDELIONdev2 workflows.
 }
 \details{
 \code{gene_ID} is the recommended column for stable identifier-based matching.

@@ -1,4 +1,4 @@
-# DANDELIONdev 0.1.3：SNP 实际数据验证
+# DANDELIONdev2 0.1.3：SNP 实际数据验证
 
 日期：2026-10-26。开发分支：feat/mdact-fdr；旧包基线：e98eb71（0.1.2）。
 本报告承接 [GENE 验证](GENE_validation_report.md)，主要 SNP 阈值为 FDR 0.05。
@@ -77,11 +77,11 @@ Windows 未安装可选 pbmcapply，以及原有内置数据带来的安装体�
 - [DACT 兼容性日志](../.validation/snp-dact-comparison.log)
 - [MDACT 完整一致性日志](../.validation/snp-mdact-comparison.log)
 - [最终包测试日志](../.validation/snp-package-check.log)
-- [Windows 安装包](../.validation/results/DANDELIONdev_0.1.3.zip)
-- [源码包](../DANDELIONdev_0.1.3.tar.gz)
+- [Windows 安装包](../.validation/results/DANDELIONdev2_0.1.3.zip)
+- [源码包](../DANDELIONdev2_0.1.3.tar.gz)
 
 ~~~r
-library(DANDELIONdev)
+library(DANDELIONdev2)
 
 # 在原 SNP 调用中设置 method = "MDACT", target_fdr = 0.05。
 # 保存 dandelion() 的完整返回对象。

@@ -1,3 +1,13 @@
+# DANDELIONdev2 0.2.0
+
+- Integrate Jinghui Li's GBAT implementation as DANDELION stage 1.
+- Retain stage 2 DACT/MDACT, SNP/GENE, annotation and gene-chain APIs.
+- Return complete GBAT trans matrices, QC and diagnostics from run_gbat.
+- Add as_dandelion_input for separate ID alignment and format conversion.
+- Add explicit TSS handling, sample identity checks, checked PLINK execution,
+  and explicit fit failures instead of a fixed heritability fallback.
+- Keep GBAT dependencies optional for mediation-only use.
+- Add public GBAT fixtures, upstream numerical comparisons and regression tests.
 # Development version
 
 - Disable unused local FDR estimation in DACT, MDACT, and update_fdr(), including
@@ -18,13 +28,13 @@
   This prevents nonfinite normal quantiles and changes results for exposures
   containing endpoint P-values; MDACT calculations are unchanged.
 
-# DANDELIONdev 0.1.4
+# DANDELIONdev2 0.1.4
 
 - Merge nearby peripheral gene intervals transitively with an inclusive loci_window gap.
 - Preserve region fields and sorted pipe-separated labels for both annotation modes.
 - Re-annotate saved results to update regions; statistical calculations are unchanged.
 
-# DANDELIONdev 0.1.3
+# DANDELIONdev2 0.1.3
 
 - Add opt-in MDACT with HDMT proportion estimation and per-exposure qvalue.
 - Keep default DACT output unchanged; MDACT pair tables add DANDELION_qvalue.
@@ -32,7 +42,7 @@
 - Preserve the selected R library in PSOCK workers for consistent package loading.
 
 
-# DANDELIONdev 0.1.2
+# DANDELIONdev2 0.1.2
 
   ### Updates
 
@@ -42,7 +52,7 @@
   - Expanded package documentation, help pages, and README to match the current workflow
   - Improved installation and testing readiness for broader external use
 
-# DANDELIONdev 0.1.0
+# DANDELIONdev2 0.1.0
 
 ### Major refactor highlights
 

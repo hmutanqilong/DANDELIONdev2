@@ -1,4 +1,4 @@
-# DANDELIONdev 0.1.3：GENE 实际数据验证
+# DANDELIONdev2 0.1.3：GENE 实际数据验证
 
 验证日期：2026-10-26。开发分支：feat/mdact-fdr；原始基线：e98eb71。
 
@@ -53,7 +53,7 @@ FDR 0.1 的 853 pairs 中，原始 trans P 和 burden P 均小于 0.05，
 本次更新耗时 6.89 秒；独立 MDACT 分析约 10.5 分钟。
 
 ~~~r
-library(DANDELIONdev)
+library(DANDELIONdev2)
 
 # 初次分析：在现有 dandelion() 参数中加入 method = "MDACT"
 # 保存完整返回对象，而不仅是 gene_pairs。
@@ -85,8 +85,8 @@ MDACT 使用已保存的所有 q 值，允许收紧或放宽阈值。
 日志：
 - [DACT 完整兼容性](../.validation/dact-comparison.log)
 - [MDACT 与阈值更新](../.validation/mdact-comparison.log)
-- [R CMD check](../.validation/DANDELIONdev.Rcheck/00check.log)
-- [打包测试](../.validation/DANDELIONdev.Rcheck/tests/testthat.Rout)
+- [R CMD check](../.validation/DANDELIONdev2.Rcheck/00check.log)
+- [打包测试](../.validation/DANDELIONdev2.Rcheck/tests/testthat.Rout)
 
 ## 交付文件
 
@@ -100,8 +100,8 @@ MDACT 使用已保存的所有 q 值，允许收紧或放宽阈值。
 - [复现入口](README.md)
 
 安装包：
-- [源代码包](../DANDELIONdev_0.1.3.tar.gz)
-- [Windows 二进制包](../.validation/results/DANDELIONdev_0.1.3.zip)
+- [源代码包](../DANDELIONdev2_0.1.3.tar.gz)
+- [Windows 二进制包](../.validation/results/DANDELIONdev2_0.1.3.zip)
 
 最终版本安装在 .validation/final-library，用于验证。
 原始输入和用户运行脚本未改动，系统安装包未替换。

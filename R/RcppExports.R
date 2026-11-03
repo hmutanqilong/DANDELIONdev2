@@ -2,10 +2,10 @@
 # Generator token: 10BE3573-1514-4C36-9D1C-5A225CD40393
 
 mdact_f00 <- function(ts, a, b, c) {
-    .Call(`_DANDELIONdev_mdact_f00`, ts, a, b, c)
+    .Call(`_DANDELIONdev2_mdact_f00`, ts, a, b, c)
 }
 
 mdact_marginal <- function(ts, input, a, b, c) {
-    .Call(`_DANDELIONdev_mdact_marginal`, ts, input, a, b, c)
+    .Call(`_DANDELIONdev2_mdact_marginal`, ts, input, a, b, c)
 }
 

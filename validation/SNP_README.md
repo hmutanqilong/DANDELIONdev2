@@ -53,7 +53,7 @@ DANDELION_qvalue. Extra trans-P evidence is written to a separate diagnostic TSV
 ## Reuse a complete MDACT result
 
 ~~~r
-library(DANDELIONdev)
+library(DANDELIONdev2)
 fit <- readRDS(".validation/results/snp_level/mdact_result.rds")
 fit_001 <- update_fdr(fit, target_fdr = 0.01)
 anno_001 <- annotation_snp(fit_001$calc_pair,

@@ -27,3 +27,18 @@ f471153bfa3c0069cd68a67565000889c7cdf5d1 on 2026-11-02.
 This identifies the audited upstream snapshot, not a claim that all code was
 originally imported from that commit. The exact initial import revision has
 not been established.
+
+DANDELIONdev2 modification notice, 2026-11-02
+-------------------------------------------
+GBAT is integrated as stage 1 of DANDELIONdev2.
+GBAT R implementation author: Jinghui Li (lijinghui210@gmail.com).
+Source: https://github.com/liangend/gbatR
+Imported fork: https://github.com/hmutanqilong/gbatR
+Pinned revision: a7411d8a5fc1cb2a611446e33eaa37fee6f698f6
+Upstream DESCRIPTION declares GPL-3. Public example files in inst/extdata/gbat
+are copied from that revision.
+Adaptations: separate TSS and gene intervals, named sample alignment, checked
+PLINK execution, complete returned P matrices, explicit fit failures, optional
+stage dependencies and a mediation input converter. Successful core BLUP and
+variance-estimation formulas are retained. GBAT does not imply a new causal
+identification method; original method authors retain credit.

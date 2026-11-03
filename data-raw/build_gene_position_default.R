@@ -1,7 +1,7 @@
 # Recommended invocation from package root:
 #   source("data-raw/build_gene_position_default.R")
 # Alternative:
-#   Rscript data-raw/build_gene_position_default.R /path/to/DANDELIONdev
+#   Rscript data-raw/build_gene_position_default.R /path/to/DANDELIONdev2
 # Outputs:
 #   data/gene_position_hg19.rda
 #   data/gene_position_hg38.rda

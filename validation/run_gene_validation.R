@@ -1,11 +1,11 @@
-# Run from the DANDELIONdev repository root.
+# Run from the DANDELIONdev2 repository root.
 # Phases: prepare, baseline, dact, mdact, mdact005, compare.
 phase <- commandArgs(trailingOnly = TRUE)[1]
 repo <- normalizePath(".", winslash = "/")
 lib <- file.path(repo, ".validation/library")
 baseline_lib <- file.path(repo, ".validation/baseline-library")
 .libPaths(c(if (phase == "baseline") baseline_lib, file.path(repo, ".validation/final-library"), lib, .libPaths()))
-library(DANDELIONdev)
+library(DANDELIONdev2)
 library(data.table)
 library(dplyr)
 root <- file.path(repo, "test_datasets_and_code/gene_level")
@@ -67,7 +67,7 @@ if (phase == "prepare") {
     parts <- tryCatch({
       parallel::clusterCall(cl, function(paths, input) {
         .libPaths(paths)
-        loadNamespace("DANDELIONdev")
+        loadNamespace("DANDELIONdev2")
         assign("validation_input", readRDS(input), envir = .GlobalEnv)
         NULL
       }, .libPaths(), input_path)
@@ -79,7 +79,7 @@ if (phase == "prepare") {
         a$p_trans <- a$p_trans[, ids, drop = FALSE]
         a$burden_threshold <- NULL
         a$verbose <- FALSE
-        res <- do.call(DANDELIONdev::med_gene, a)
+        res <- do.call(DANDELIONdev2::med_gene, a)
         cat("Completed DACT exposures:", length(ids), "\n")
         res
       })

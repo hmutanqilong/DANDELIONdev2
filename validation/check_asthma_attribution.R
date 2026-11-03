@@ -1,16 +1,16 @@
-.libPaths(c('DANDELIONdev/.validation/asthma-library', 'DANDELIONdev/.validation/library', .libPaths()))
-library(DANDELIONdev)
+.libPaths(c('DANDELIONdev2/.validation/asthma-library', 'DANDELIONdev2/.validation/library', .libPaths()))
+library(DANDELIONdev2)
 library(data.table)
 data.table::setDTthreads(1)
-out <- 'DANDELIONdev/.validation/results/asthma_regression_20261102'
+out <- 'DANDELIONdev2/.validation/results/asthma_regression_20261102'
 x <- readRDS(file.path(out, 'inputs.rds'))
 runs <- readRDS(file.path(out, 'manifest.rds'))
-ns <- asNamespace('DANDELIONdev')
+ns <- asNamespace('DANDELIONdev2')
 legacy <- new.env(parent = ns)
-head_source <- system2('git', c('-C', 'DANDELIONdev', 'show', 'HEAD:R/main_function.R'), stdout = TRUE)
+head_source <- system2('git', c('-C', 'DANDELIONdev2', 'show', 'HEAD:R/main_function.R'), stdout = TRUE)
 eval(parse(text = head_source), envir = legacy)
 unit99 <- new.env(parent = ns)
-source_now <- readLines('DANDELIONdev/R/main_function.R', warn = FALSE)
+source_now <- readLines('DANDELIONdev2/R/main_function.R', warn = FALSE)
 eval(parse(text = gsub('1 - 1e-15', '0.99', source_now, fixed = TRUE)), envir = unit99)
 summary <- list()
 for (mask in c('M1.001', 'M1.1', 'M3.1')) {

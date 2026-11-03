@@ -3,7 +3,7 @@ phase <- commandArgs(trailingOnly = TRUE)[1]
 repo <- normalizePath(".", winslash = "/")
 .libPaths(c(if (phase == "baseline") file.path(repo, ".validation/baseline-library"),
   file.path(repo, ".validation/final-library"), file.path(repo, ".validation/library"), .libPaths()))
-library(DANDELIONdev)
+library(DANDELIONdev2)
 library(data.table)
 library(dplyr)
 root <- file.path(repo, "test_datasets_and_code/snp_level")
@@ -84,7 +84,7 @@ if (phase == "prepare") {
     parts <- tryCatch({
       parallel::clusterCall(cl, function(paths, input) {
         .libPaths(paths)
-        loadNamespace("DANDELIONdev")
+        loadNamespace("DANDELIONdev2")
         assign("validation_input", readRDS(input), envir = .GlobalEnv)
         NULL
       }, .libPaths(), input_path)
@@ -97,7 +97,7 @@ if (phase == "prepare") {
         a$verbose <- FALSE
         a$show_progress <- FALSE
         a$method <- method
-        res <- do.call(DANDELIONdev::med_gene, a)
+        res <- do.call(DANDELIONdev2::med_gene, a)
         cat("Completed SNP exposures:", length(ids), "\n")
         res
       }, method = if (phase == "dact") "DACT" else "MDACT")
@@ -122,7 +122,7 @@ if (phase == "prepare") {
       burden_p_col = args$burden_p_col, show_progress = FALSE, verbose = FALSE)
     fit <- list(med_result = med, calc_result = calc, med_gene = med, calc_pair = calc)
     if (phase == "mdact") {
-      burden <- getFromNamespace(".normalize_p_burden", "DANDELIONdev")(
+      burden <- getFromNamespace(".normalize_p_burden", "DANDELIONdev2")(
         args$p_burden, args$burden_gene_col, args$burden_p_col)
       fit$fdr_context <- list(p_burden = burden[rownames(med$mat.p)], target_fdr = args$target_fdr, method = "MDACT")
     }

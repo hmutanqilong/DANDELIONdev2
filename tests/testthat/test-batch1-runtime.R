@@ -31,7 +31,7 @@ test_that("annotation_snp falls back to nearest-TSS when cis_gene_anno is NULL",
 
 test_that("validate_p_trans accepts numeric data.frame input", {
   p_trans_df <- as.data.frame(toy_gene_example$p_trans[1:5, 1:3, drop = FALSE])
-  out <- DANDELIONdev:::.validate_p_trans(p_trans_df)
+  out <- DANDELIONdev2:::.validate_p_trans(p_trans_df)
 
   expect_true(is.matrix(out))
   expect_true(is.numeric(out))
@@ -45,7 +45,7 @@ test_that("validate_p_trans rejects character-containing input", {
   p_trans_bad[[1]] <- as.character(p_trans_bad[[1]])
 
   expect_error(
-    DANDELIONdev:::.validate_p_trans(p_trans_bad),
+    DANDELIONdev2:::.validate_p_trans(p_trans_bad),
     "character or factor columns"
   )
 })

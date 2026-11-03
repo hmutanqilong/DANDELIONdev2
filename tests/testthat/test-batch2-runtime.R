@@ -1,10 +1,10 @@
 test_that("emit_info uses stdout and not messages", {
   expect_output(
-    DANDELIONdev:::.emit_info("hello", verbose = TRUE),
+    DANDELIONdev2:::.emit_info("hello", verbose = TRUE),
     "\\[INFO\\] hello"
   )
   expect_silent(
-    DANDELIONdev:::.emit_info("hidden", verbose = FALSE)
+    DANDELIONdev2:::.emit_info("hidden", verbose = FALSE)
   )
 })
 
@@ -14,7 +14,7 @@ test_that("validate_p_trans reports NA-only invalidity as INFO with percentage",
   colnames(p_trans) <- c("s1", "s2")
 
   expect_output(
-    out <- DANDELIONdev:::.validate_p_trans(p_trans),
+    out <- DANDELIONdev2:::.validate_p_trans(p_trans),
     "\\[INFO\\].*50(\\.0+)?%.*NA/NaN"
   )
   expect_true(is.matrix(out))
@@ -27,7 +27,7 @@ test_that("validate_p_trans keeps warning for Inf and outside-range values", {
   colnames(p_trans) <- c("s1", "s2")
 
   expect_warning(
-    DANDELIONdev:::.validate_p_trans(p_trans),
+    DANDELIONdev2:::.validate_p_trans(p_trans),
     "Inf/-Inf = 1, outside \\[0,1\\] = 1"
   )
 })

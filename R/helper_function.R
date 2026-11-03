@@ -566,9 +566,9 @@
   on.exit(parallel::stopCluster(cl), add = TRUE)
   parallel::clusterCall(cl, function(paths) {
     .libPaths(paths)
-    loadNamespace("DANDELIONdev")
+    loadNamespace("DANDELIONdev2")
     NULL
-  }, unique(c(dirname(getNamespaceInfo(asNamespace("DANDELIONdev"), "path")), .libPaths())))
+  }, unique(c(dirname(getNamespaceInfo(asNamespace("DANDELIONdev2"), "path")), .libPaths())))
 
   pb <- .make_progress(total, show_progress, sprintf("%s (PSOCK)", label), verbose = verbose)
   on.exit(pb$close(), add = TRUE)

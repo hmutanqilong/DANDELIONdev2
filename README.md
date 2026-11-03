@@ -1,394 +1,185 @@
+# DANDELIONdev2
 
-# DANDELIONdev
+DANDELIONdev2 integrates **GBAT as stage 1** and **DANDELION mediation as
+stage 2** in one R package. GBAT estimates cis-genetic expression predictors
+from genotype and expression data and tests their trans associations.
+DANDELION combines those complete trans P values with gene-level burden
+statistics to prioritize candidate disease proximal genes.
 
-`DANDELIONdev` is an R package for prioritizing candidate disease
-proximal genes from distal association signals and gene-level burden
-statistics. The package is designed around a staged workflow that starts
-from a distal-to-proximal trans-association matrix, summarizes supported
-peripheral-to-mediation relationships, annotates the resulting pairs,
-and optionally extracts multi-step gene chains for downstream
-interpretation. Both SNP-based and gene-based analyses are supported
-through a unified interface.
+The stages remain independently callable:
 
-## Origin and maintenance
+```text
+Genotypes + expression
+    -> run_gbat()
+    -> as_dandelion_input()
+    + burden statistics
+    -> dandelion()
+    -> annotation()
+    -> find_gene_chain()
+```
 
-[DANDELION](https://github.com/mxxptian/DANDELION) implements the framework
-described in Salamone, I. M., Tian, P., Qi, Z., et al.,
-*Cell* **189**, 5250-5265.e11 (2026),
-[doi:10.1016/j.cell.2026.07.034](https://doi.org/10.1016/j.cell.2026.07.034).
-
-The original R implementation was developed by Peixin Tian.
-
-This repository is maintained by Qilong Tan in the Liu Lab,
-University of Chicago.
+This is an independent package: it can be installed alongside DANDELIONdev.
+Existing SNP/GENE mediation inputs and the DACT/MDACT interfaces remain available.
 
 ## Installation
 
-``` r
-# install.packages("remotes")
-remotes::install_github("hmutanqilong/DANDELIONdev")
-
-# optional: install from a local package directory
-remotes::install_local(".")
-```
-
-HDMT (>= 1.0.5) is required only when using `method = "MDACT"` in
-`med_gene()` or `dandelion()`. It is listed in `Suggests` and is not installed
-by the default `remotes::install_github()` call. After installing DANDELIONdev,
-install [HDMT from CRAN](https://CRAN.R-project.org/package=HDMT):
+R >= 4.4.1 is required. This repository is private; GitHub authentication with
+repository read permission is needed.
 
 ```r
+# install.packages("remotes")
+remotes::install_github("hmutanqilong/DANDELIONdev2")
+library(DANDELIONdev2)
+```
+
+Mediation uses Rcpp and qvalue. Install qvalue with Bioconductor if needed.
+MDACT additionally requires HDMT >= 1.0.5:
+
+```r
+# install.packages("BiocManager")
+BiocManager::install("qvalue")
 install.packages("HDMT")
 ```
 
-The default `method = "DACT"` does not require HDMT. There is no need to call
-`library(HDMT)` separately; DANDELIONdev calls it through its namespace.
+GBAT dependencies are optional for users who only run mediation:
 
-## Input objects and required columns
-
-The package expects:
-
-- `p_trans`: a numeric matrix with non-empty row and column names. Rows
-  represent candidate disease proximal genes (`med_gene`) and columns
-  represent peripheral candidates.
-- `p_burden`: a named numeric vector or a data frame with gene and
-  p-value columns. For a data frame input, `burden_gene_col` and
-  `burden_p_col` must identify the gene and p-value columns.
-- `gene_info`: a data frame with at least `Chromosome`, `start`, `end`,
-  and a gene identifier column specified through `gene_id_col`.
-- `snp_info`: required in SNP mode, with columns `SNP`, `SNPChr`, and
-  `SNPPos`.
-
-## Conceptual workflow
-
-The core workflow consists of four stages:
-
-1.  `med_gene()` identifies significant distal-to-proximal mediation
-    targets from a trans-association p-value matrix and burden
-    statistics.
-2.  `calc_pair()` converts the mediation results into pair-level summary
-    tables.
-3.  `annotation()` adds biological annotations in either SNP mode or
-    GENE mode.
-4.  `find_gene_chain()` builds directed graphs from annotated pairs and
-    extracts multi-step chains.
-
-For convenience, `dandelion()` wraps the first two stages, `med_gene()`
-and `calc_pair()`, into a single call.
-
-## Built-in annotation data
-
-The package ships with:
-
-- `gene_position_hg19` from GENCODE v19
-- `gene_position_hg38` from GENCODE v26
-
-Additional scripts for generating GENCODE v48 comparison objects are
-provided in `data-raw/`. Pre-generated v48 comparison datasets are kept
-in `data-raw/output/` for repository use only and are not shipped as
-built-in package data.
-
-## Major updates in this refactor
-
-- The workflow is now organized as
-  `med_gene() -> calc_pair() -> annotation() -> find_gene_chain()`.
-- `med_gene()` now uses shared finite filtering by default while
-  preserving row alignment.
-- Public inputs were standardized to `gene_info`, `gene_id_col`,
-  `snp_info`, and `cis_gene_anno`.
-- SNP-mode and GENE-mode annotation are handled in explicit annotation
-  functions.
-- Loci collapsing is now an annotation-stage post-processing step with
-  configurable logging.
-- `find_gene_chain()` was added to summarize multi-step mediator chains.
-- Parallel execution and progress reporting are handled through a
-  centralized backend layer.
-- The refactor is now packaged as an R package with built-in datasets
-  and reproducible `data-raw` scripts.
-
-## Example datasets
-
-``` r
-data(toy_gene_example, package = "DANDELIONdev")
-data(toy_snp_example, package = "DANDELIONdev")
+```r
+BiocManager::install(c("limma", "sva"))
+install.packages(c("RNOmni", "SmartSVA"))
+# phenix is required for trans residual quantile normalization:
+# install.packages("/path/to/phenix_source.tar.gz", repos = NULL, type = "source")
 ```
 
-- `toy_gene_example` is intended for the staged GENE-mode workflow.
-- `toy_snp_example` is intended for the staged SNP-mode workflow.
+Obtain phenix from its [original distribution](https://mathgen.stats.ox.ac.uk/genetics_software/phenix/phenix.html).
+The implementation uses phenix::quantnorm; it is not replaced by a different
+normalization method. msm is needed only for aiML(CALC_SE = TRUE).
+Install [PLINK 1.9](https://www.cog-genomics.org/plink/1.9/) separately and
+pass its executable path. Nothing is downloaded or installed automatically by
+the analysis functions.
 
-## Staged workflow: GENE mode
+## Stage 1: GBAT
 
-The staged workflow is explicit by design. `med_gene()` identifies
-significant mediation targets, `calc_pair()` summarizes retained pairs,
-`annotation_gene()` adds GENE-mode annotations, and `find_gene_chain()`
-extracts higher-order relationships from annotated pairs.
+Inputs:
 
-``` r
-# data(gene_position_hg19, package = "DANDELIONdev")
-# step1_gene <- med_gene(
-#   p_trans = toy_gene_example$p_trans,
-#   p_burden = toy_gene_example$p_burden,
-#   burden_gene_col = "gene_name",
-#   burden_p_col = "p_value",
-#   gene_info = gene_position_hg19,
-#   gene_id_col = "gene_name",
-#   periph_candidates = colnames(toy_gene_example$p_trans),
-#   periph_mode = "GENE",
-#   n_cores = 1
-# )
-# step2_gene <- calc_pair(
-#   mat_sig = step1_gene$mat.sig,
-#   mat_p = step1_gene$mat.p,
-#   p_burden = toy_gene_example$p_burden,
-#   periph_candidates = step1_gene$periph_candidate,
-#   periph_mode = "GENE",
-#   burden_gene_col = "gene_name",
-#   burden_p_col = "p_value",
-#   show_progress = FALSE
-# )
-# step3_gene <- annotation_gene(
-#   calc_result = step2_gene,
-#   gene_info = gene_position_hg19,
-#   gene_id_col = "gene_name",
-#   symbol_col = "gene_name",
-#   show_progress = FALSE
-# )
-# chains_gene <- find_gene_chain(
-#   annotation_result = step3_gene,
-#   table = "pairs_annotated"
-# )
-```
+- Normalized expression: numeric **samples x genes**, with unique sample and gene IDs.
+- Raw counts: **genes x samples**, explicitly select normalize = TRUE.
+- Covariates: numeric samples x covariates with sample IDs; reordered by ID.
+- Genotypes: chromosome-specific BED/BIM/FAM files, with unique IID values.
+  Leading zeros in FID/IID are preserved.
+- Gene annotation: gene ID column, Chromosome (or chr), genomic start/end,
+  and an explicit tss column or strand (+/-). Negative-strand TSS is end.
+  Raw counts additionally require positive exon length.
+- Expression, covariates and genotype samples must match. The optional keep
+  file uses both FID and IID. Genotype coordinates must use the same assembly
+  as annotation; declared genome_build/genotype_build conflicts are rejected.
+  No coordinate conversion or automatic gene-ID conversion is performed.
 
-## Staged workflow: SNP mode
-
-In SNP mode, the annotated output typically adds SNP-centered columns
-such as `periph_anno`, `cis_gene_all`, `cis_gene_n`, `nearest_dist_bp`,
-and `anno_type`. When `cis_gene_anno` is available, annotation is
-performed using the supplied cis-gene relationships. If cis-gene
-annotation is missing or unresolved, the function falls back to
-nearest-TSS annotation.
-
-``` r
-# data(gene_position_hg19, package = "DANDELIONdev")
-# step1_snp <- med_gene(
-#   p_trans = toy_snp_example$p_trans,
-#   p_burden = toy_snp_example$p_burden,
-#   burden_gene_col = "gene_name",
-#   burden_p_col = "p_value",
-#   gene_info = gene_position_hg19,
-#   gene_id_col = "gene_name",
-#   periph_candidates = colnames(toy_snp_example$p_trans),
-#   periph_mode = "SNP",
-#   snp_info = toy_snp_example$snp_info_hg19,
-#   n_cores = 1
-# )
-# step2_snp <- calc_pair(
-#   mat_sig = step1_snp$mat.sig,
-#   mat_p = step1_snp$mat.p,
-#   p_burden = toy_snp_example$p_burden,
-#   periph_candidates = step1_snp$periph_candidate,
-#   periph_mode = "SNP",
-#   burden_gene_col = "gene_name",
-#   burden_p_col = "p_value",
-#   show_progress = FALSE
-# )
-# step3_snp <- annotation_snp(
-#   calc_result = step2_snp,
-#   cis_gene_anno = toy_snp_example$cis_gene_anno,
-#   snp_info = toy_snp_example$snp_info_hg19,
-#   gene_info = gene_position_hg19,
-#   gene_id_col = "gene_name",
-#   show_progress = FALSE
-# )
-# chains_snp <- find_gene_chain(
-#   annotation_result = step3_snp,
-#   table = "pairs_annotated"
-# )
-```
-
-## One-step workflow with `dandelion()`
-
-`dandelion()` only covers the first two stages, `med_gene()` and
-`calc_pair()`. Annotation and chain extraction remain explicit
-downstream steps.
-
-### GENE mode
-
-``` r
-# data(gene_position_hg19, package = "DANDELIONdev")
-# fit_gene <- dandelion(
-#   p_trans = toy_gene_example$p_trans,
-#   p_burden = toy_gene_example$p_burden,
-#   burden_gene_col = "gene_name",
-#   burden_p_col = "p_value",
-#   gene_info = gene_position_hg19,
-#   gene_id_col = "gene_name",
-#   periph_candidates = colnames(toy_gene_example$p_trans),
-#   periph_mode = "GENE",
-#   n_cores = 1
-# )
-# anno_gene <- annotation(
-#   calc_result = fit_gene$calc_result,
-#   periph_mode = "GENE",
-#   gene_info = gene_position_hg19,
-#   gene_id_col = "gene_name",
-#   symbol_col = "gene_name",
-#   show_progress = FALSE
-# )
-# chains_gene <- find_gene_chain(annotation_result = anno_gene)
-```
-
-### SNP mode
-
-``` r
-# data(gene_position_hg19, package = "DANDELIONdev")
-# fit_snp <- dandelion(
-#   p_trans = toy_snp_example$p_trans,
-#   p_burden = toy_snp_example$p_burden,
-#   burden_gene_col = "gene_name",
-#   burden_p_col = "p_value",
-#   gene_info = gene_position_hg19,
-#   gene_id_col = "gene_name",
-#   periph_candidates = colnames(toy_snp_example$p_trans),
-#   periph_mode = "SNP",
-#   snp_info = toy_snp_example$snp_info_hg19,
-#   n_cores = 1
-# )
-# anno_snp <- annotation(
-#   calc_result = fit_snp$calc_result,
-#   periph_mode = "SNP",
-#   cis_gene_anno = toy_snp_example$cis_gene_anno,
-#   snp_info = toy_snp_example$snp_info_hg19,
-#   gene_info = gene_position_hg19,
-#   gene_id_col = "gene_name",
-#   show_progress = FALSE
-# )
-# chains_snp <- find_gene_chain(annotation_result = anno_snp)
-```
-
-## Empty-result behavior
-
-If no peripheral candidates are retained after the mediation scan,
-`dandelion()` returns a structurally valid but empty `calc_result`
-rather than failing. This allows downstream calls to `annotation()` and
-`find_gene_chain()` to proceed consistently in empty-result scenarios.
-
-## Main functions
-
-- `med_gene()`
-- `calc_pair()`
-- `annotation_gene()`
-- `annotation_snp()`
-- `annotation()`
-- `find_gene_chain()`
-- `dandelion()`
-
-## Optional MDACT and reusable FDR thresholds
-
-The default remains DACT, including its existing result structure. Explicitly
-set method = "MDACT" to use HDMT null-proportion estimation, the M-DACT composite
-null CDF, and the same per-exposure qvalue procedure. Install the optional HDMT
-package (>= 1.0.5) before using MDACT. Only HDMT's proportion estimator is used.
-Building from source requires a C++ compiler (Rtools on Windows) for Rcpp routines.
-
-~~~r
-fit <- dandelion(
-  p_trans = perturb_pmat, p_burden = burden_data,
-  burden_gene_col = "gene_id", burden_p_col = "p_value",
-  gene_info = gencode, gene_id_col = "gene_id",
-  periph_candidates = periph_candidates, periph_mode = "GENE",
-  method = "MDACT", target_fdr = 0.1, dist = 5e6,
-  burden_threshold = 2.7e-6
+```r
+gbat_result <- run_gbat(
+  expr = expr,
+  gene_info = gene_info,
+  covariates = covariates,
+  genotype_dir = "genotypes",
+  output_dir = "results/gbat",
+  gene_col = "gene_id",
+  bfile_pattern = "chr{chr}_QCed",
+  plink_path = "/path/to/plink",
+  num_sv = 20,
+  cis_window = 1e5,
+  chromosomes = 1:22,
+  genome_build = "hg38",
+  genotype_build = "hg38"
 )
-anno <- annotation_gene(fit$calc_pair, gene_info = gencode,
-                        gene_id_col = "gene_id", symbol_col = "gene_name")
-gene_pairs <- anno$gene_pair_annotated
+```
 
-fit_005 <- update_fdr(fit, target_fdr = 0.05)
-anno_005 <- annotation_gene(fit_005$calc_pair, gene_info = gencode,
-                            gene_id_col = "gene_id", symbol_col = "gene_name")
-~~~
+run_gbat returns complete per-chromosome P-value matrices, h2g, Pearson R,
+BLUPs, gene information, diagnostics and parameters. It also saves
+gbat_result.rds and per-chromosome tables. Use a new output directory for a
+new analysis; prior SVA/results are never silently reused.
 
-MDACT gene_pairs adds only DANDELION_qvalue. DANDELION_pval remains the
-**uncalibrated joint score**, not the calibrated P or q-value. Selection uses
-DANDELION_qvalue <= target_fdr; no additional marginal-P filter is applied.
-The score is method-specific and need not equal the legacy DACT score.
+Prediction failures produce NA values and diagnostic warnings, not a fabricated
+heritability of 0.05. PLINK execution or configuration failures stop the run.
+If SVA explicitly estimates zero latent factors, this is reported and represented
+by a zero-column matrix; it is distinct from an SVA computation error.
+Set num_sv = 0 only when intentionally disabling SVA.
 
-The full MDACT med_result contains mat.p (score), mat.p_calibrated, mat.q,
-mat.sig, method, and per-exposure diagnostics. Matrices retain nonsignificant
-tested pairs and use NA for untested/failed cells. Diagnostics record null
-proportions, qvalue pi0 and retry status, CDF repair, and estimator warnings.
-An estimation failure produces a warning and a failed diagnostic row, with no
-discoveries for that exposure. No statistical method is substituted.
-SNP mode uses the same core; use annotation_snp() for SNP annotations.
+## Format conversion
 
-update_fdr() returns a new result and leaves the input unchanged. MDACT reuses
-saved q-values; tightening and relaxing thresholds both work. Re-run annotation
-on the new calc_pair to regenerate regions consistently. Save the **complete**
-fit with saveRDS() to reuse results in another session. A filtered pair table
-alone cannot recover excluded pairs. Input data, candidates and method must
-remain unchanged.
+```r
+input <- as_dandelion_input(gbat_result)
+# Or import a saved result:
+input <- as_dandelion_input("results/gbat")
+```
 
-For legacy DACT fits, which do not store q-values, pass the original burden input:
+For legacy GBAT text output, supply gene_info and gene_id_col; the directory
+must contain cor_chr*.txt matrices, chr*_h2g.txt and pearsonR_chr*.txt.
+A named list of full matrices can also be supplied with explicit h2g and
+pearson_r tables.
 
-~~~r
-legacy_005 <- update_fdr(legacy_fit, 0.05, p_burden = burden_data)
-~~~
+The converter aligns target rows by gene ID and retains predictors with
+finite h2g between zero and one and Pearson R > 0.1. Its audit table records
+retention/exclusion reasons. It retains all tested target P values, including
+nonsignificant values; missing tests remain NA. Significant-pair tables alone
+cannot be used as mediation input.
 
-This recalculates only per-exposure q-values from the full saved mat.p and
-rebuilds summaries. The legacy output schema remains unchanged.
+## Stage 2: mediation
 
-### Method references
+```r
+fit <- dandelion(
+  p_trans = input$p_trans,
+  p_burden = burden,
+  gene_info = input$gene_info,
+  gene_id_col = input$gene_id_col,
+  periph_candidates = input$periph_candidates,
+  periph_mode = "GENE",
+  burden_gene_col = "gene_id",
+  burden_p_col = "p_value",
+  method = "DACT",
+  target_fdr = 0.1,
+  dist = 5e6
+)
 
-Please also acknowledge the original
-[DANDELION repository](https://github.com/mxxptian/DANDELION), its
-[archived software release](https://doi.org/10.5281/zenodo.19911607), and the
-associated study: Salamone, I. M., Tian, P., Qi, Z., et al. (2026).
-*Trans-regulatory gene mapping prioritizes disease drivers in asthma*.
-Cell, **189**(17), 5250-5265.e11.
-[doi:10.1016/j.cell.2026.07.034](https://doi.org/10.1016/j.cell.2026.07.034).
+annotated <- annotation_gene(
+  calc_result = fit$calc_pair,
+  gene_info = input$gene_info,
+  gene_id_col = input$gene_id_col,
+  symbol_col = input$gene_id_col
+)
+chains <- find_gene_chain(annotated, table = "pairs_annotated")
+```
 
-The original DACT framework is described in:
+A named numeric burden vector can be used instead of a data frame.
+Change method to "MDACT" to use the existing HDMT-based calibration.
+Mediation FDR remains per peripheral candidate. The GBAT prediction window
+(cis_window = 100 kb) and mediation cis-exclusion distance (dist = 5 Mb)
+have different purposes and remain separate.
 
-- Liu, Z., Shen, J., Barfield, R., Schwartz, J., Baccarelli, A. A., and Lin, X.
-  (2022). *Large-Scale Hypothesis Testing for Causal Mediation Effects with
-  Applications in Genome-wide Epigenetic Studies*. Journal of the American
-  Statistical Association, **117**(537), 67-81.
-  [doi:10.1080/01621459.2021.1914634](https://doi.org/10.1080/01621459.2021.1914634).
+For more control, use med_gene() then calc_pair(). Existing SNP-mode
+analysis, update_fdr(), annotation_snp() and built-in hg19/hg38 annotations
+are retained. If input$periph_candidates is empty, inspect input$audit;
+there is no eligible predictor to pass to mediation.
 
-When reporting results obtained with `method = "MDACT"`, cite the M-DACT
-method and acknowledge the HDMT null-proportion estimator used in this implementation:
+## Standalone GBAT discovery
 
-- **M-DACT:** Yang, H., Liu, Z., Wang, R., Lai, E.-Y., Schwartz, J., Baccarelli,
-  A. A., Huang, Y.-T., and Lin, X. (2025). *Causal Mediation Analysis for
-  Integrating Exposure, Genomic, and Phenotype Data*. Annual Review of Statistics
-  and Its Application, **12**, 337-360.
-  [doi:10.1146/annurev-statistics-040622-031653](https://doi.org/10.1146/annurev-statistics-040622-031653).
-  Section 3.2.3 introduces the modified divide-aggregate composite-null test
-  (M-DACT); equations 7-8 describe its null-distribution calibration.
-- **HDMT null-proportion estimation:** Dai, J. Y., Stanford, J. L., and LeBlanc,
-  M. (2022). *A Multiple-Testing Procedure for High-Dimensional Mediation
-  Hypotheses*. Journal of the American Statistical Association, **117**(537),
-  198-213. [doi:10.1080/01621459.2020.1765785](https://doi.org/10.1080/01621459.2020.1765785).
-  DANDELIONdev calls `HDMT::null_estimation()` to estimate the three component-null
-  proportions. It does not use HDMT's complete testing procedure; final q-values
-  are calculated with the existing per-exposure `qvalue` workflow.
+compute_svs(), run_cvblup(), compute_pearson_r() and compute_trans_pvals()
+remain available for stage-by-stage workflows. aggregate_pvals(),
+compute_qvals() and get_sig_genes() support standalone GBAT discovery.
+GBAT interchromosomal FDR is separate from DANDELION mediation FDR and does
+not prefilter mediation input. The upstream standalone significant-pair
+distance defaults to 10 Mb; mediation keeps its own 5 Mb default.
 
-The implementation uses analytic integrals and empirical marginal averages,
-retains exact zero weights, and records finite-sample bounded cumulative-maximum
-CDF repairs. Final selection uses per-exposure qvalue. DPG counts deduplicate
-selected target genes; they are not a separate gene-level test.
+## Provenance and validation
 
-The local runner validation/run_gene_validation.R uses GENE FDR = 0.1 for the
-primary comparison and 0.05 for threshold-update consistency. Real datasets and
-generated outputs are not bundled.
+- DANDELION R implementation: Peixin Tian; [original repository](https://github.com/mxxptian/DANDELION).
+- DANDELIONdev refactor and integration: Qilong Tan, Liu Lab, University of Chicago.
+- GBAT R implementation: Jinghui Li; [gbatR](https://github.com/liangend/gbatR),
+  incorporated from the [user fork](https://github.com/hmutanqilong/gbatR)
+  at a7411d8a5fc1cb2a611446e33eaa37fee6f698f6.
+- GBAT method: Liu et al. (2020), [Genome Biology](https://doi.org/10.1186/s13059-020-02120-1).
+- License: GPL-3; see LICENSE and inst/COPYRIGHTS.
 
-### Region annotations
-
-Both annotation modes merge peripheral gene intervals on the same chromosome
-when the next interval starts at most loci_window bases beyond the current
-region's rightmost end (default 500 kb, inclusive). Merging is transitive, so a
-region can span more than 500 kb. SNP mode uses the annotated peripheral genes'
-coordinates. The region column retains sorted, unique names joined by a pipe,
-such as A|B|C. Version 0.1.4 changes region membership only; saved statistical
-results can be re-annotated without rerunning DACT or MDACT.
+The integrated successful numerical paths are compared against the pinned GBAT
+implementation. Public synthetic genotype/expression fixtures are in
+inst/extdata/gbat. Burden values used for the end-to-end demonstration are
+simulated and are not biological evidence. Reproducible validation code and
+results are described in [validation/GBAT_validation_report.md](validation/GBAT_validation_report.md).

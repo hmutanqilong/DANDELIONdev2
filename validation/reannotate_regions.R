@@ -1,9 +1,9 @@
 # Re-annotate saved 0.1.3 results; no statistical fitting is performed.
 .libPaths(c(".validation/region-library", ".validation/library", .libPaths()))
-library(DANDELIONdev)
+library(DANDELIONdev2)
 library(data.table)
 library(dplyr)
-stopifnot(as.character(packageVersion("DANDELIONdev")) == "0.1.4")
+stopifnot(as.character(packageVersion("DANDELIONdev2")) == "0.1.4")
 outroot <- ".validation/results/region_v014"
 dir.create(outroot, recursive = TRUE, showWarnings = FALSE)
 src <- parse("../DANDELION_debug/audit_20261026/upstream_comparison/upstream_current.R")
@@ -28,7 +28,7 @@ for (mode in c("gene_level", "snp_level")) {
   rm(args); gc()
   dest <- file.path(outroot, mode)
   dir.create(dest, recursive = TRUE, showWarnings = FALSE)
-  ref <- getFromNamespace(".normalize_ref_table", "DANDELIONdev")(info, ref_id_col = gene_id_col)
+  ref <- getFromNamespace(".normalize_ref_table", "DANDELIONdev2")(info, ref_id_col = gene_id_col)
   ref <- ref[!duplicated(ref$gene_name), , drop = FALSE]
   if (mode == "snp_level") cis <- readRDS(file.path(input_dir, "cis_gene_anno.rds"))
   methods <- c("dact", "mdact", if (mode == "gene_level") "mdact005" else "mdact001")

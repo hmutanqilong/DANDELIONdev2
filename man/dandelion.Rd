@@ -170,8 +170,8 @@ multiple-testing step. See \code{\link[=update_fdr]{update_fdr()}} to change thr
 
 \examples{
 \dontrun{
-data(toy_snp_example, package = "DANDELIONdev")
-data(gene_position_hg19, package = "DANDELIONdev")
+data(toy_snp_example, package = "DANDELIONdev2")
+data(gene_position_hg19, package = "DANDELIONdev2")
 
 fit_snp <- dandelion(
   p_trans = toy_snp_example$p_trans,

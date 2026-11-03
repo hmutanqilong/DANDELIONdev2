@@ -69,8 +69,8 @@ to apply the region rule without rerunning the statistical analysis.
 
 \examples{
 \dontrun{
-data(toy_snp_example, package = "DANDELIONdev")
-data(gene_position_hg19, package = "DANDELIONdev")
+data(toy_snp_example, package = "DANDELIONdev2")
+data(gene_position_hg19, package = "DANDELIONdev2")
 
 step1_snp <- med_gene(
   p_trans = toy_snp_example$p_trans,
