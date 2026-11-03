@@ -130,13 +130,20 @@ was performed locally on Windows. Remote workflow status is recorded at release.
 ## Publication status
 
 Local implementation, source archive, Windows checks and review are complete.
-Creating and pushing to the private GitHub repository
-hmutanqilong/DANDELIONdev2 was blocked by automatic approval review, which
-requires explicit approval of this destination and source payload.
-The publication command did not execute. Linux CI has not run.
-The intended payload is the tracked package source, documentation, tests and
-public synthetic fixtures; ignored local validation outputs and real inputs
-are excluded.
+Following explicit user approval on 2026-11-03, the private repository
+[hmutanqilong/DANDELIONdev2](https://github.com/hmutanqilong/DANDELIONdev2)
+was created and the verified main branch was pushed.
+The payload contains tracked package source, documentation, tests and public
+synthetic fixtures; ignored local validation outputs and real inputs are excluded.
+Repository visibility was independently verified as private through the GitHub API.
+Linux core CI passed on 2026-11-03 for implementation commit
+ba09e5092c4ffc4cdcdee58f6dd00d81f99eaf01:
+[GitHub Actions run 41653363617](https://github.com/hmutanqilong/DANDELIONdev2/actions/runs/41653363617).
+R CMD check on Ubuntu 26.04.1 / R 4.6.2 reported
+**0 errors, 0 warnings, 0 notes**. Installation and core tests passed.
+PLINK and optional GBAT dependencies were not installed in this core workflow;
+the full GBAT numerical validation remains the Windows run documented above.
+The subsequent publication-status commit only changes excluded documentation.
 
 Checked source archive: .validation/artifacts/DANDELIONdev2_0.2.0.tar.gz.
 SHA-256: 62150F563923232213052CE7D20E568A4DC1B67747808C41378CE51005F4B06F.

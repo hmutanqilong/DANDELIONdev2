@@ -55,4 +55,5 @@ Files: validation/run_gbat_validation.R, README.md, .github/workflows/R-CMD-chec
 - [x] Check Windows install, PSOCK and R CMD check; add Linux core test CI.
 - [x] Fresh whole-branch review, resolve important findings with regression tests.
 - [x] Verify original source hashes/status unchanged and commit the verified implementation.
-- [ ] Create the private GitHub repository, push the approved files and verify Linux CI. Automatic approval review blocked publication pending explicit destination/payload approval.
+- [x] Create the private GitHub repository and push the approved files after explicit user approval on 2026-11-03.
+- [x] Verify Linux core CI: run 41653363617 passed on 2026-11-03 (0 errors, 0 warnings, 0 notes).
