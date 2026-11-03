@@ -8,7 +8,7 @@
   and explicit fit failures instead of a fixed heritability fallback.
 - Keep GBAT dependencies optional for mediation-only use.
 - Add public GBAT fixtures, upstream numerical comparisons and regression tests.
-# Development version
+## Inherited development notes
 
 - Disable unused local FDR estimation in DACT, MDACT, and update_fdr(), including
   pi0 = 1 retries. Successful q-value calculations are unchanged; local-FDR-only

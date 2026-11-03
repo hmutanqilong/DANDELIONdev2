@@ -41,7 +41,7 @@ end, and tss or strand. Raw counts also require positive exon length.}
 
 \item{gene_col}{Gene identifier column in gene_info.}
 
-\item{bfile_pattern}{PLINK file prefix pattern containing {chr}.}
+\item{bfile_pattern}{PLINK file prefix pattern containing \code{{chr}}.}
 
 \item{plink_path}{PLINK 1.9 executable.}
 

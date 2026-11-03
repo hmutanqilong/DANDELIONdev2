@@ -8,7 +8,7 @@
 #' @param genotype_dir Directory of PLINK BED/BIM/FAM files.
 #' @param expr Normalized expression matrix, samples by genes.
 #' @param gene_col Gene identifier column.
-#' @param bfile_pattern File prefix pattern with a literal {chr} placeholder.
+#' @param bfile_pattern File prefix pattern with a literal `{chr}` placeholder.
 #' @param svs Sample-named surrogate variable matrix, or NULL/NA for none.
 #' @param covariates Sample-named covariate matrix, or NULL.
 #' @param plink_path Path to PLINK 1.9.

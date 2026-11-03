@@ -2,7 +2,10 @@ library(DANDELIONdev2)
 library(dplyr)
 root <- normalizePath(".validation/gbat-upstream")
 example <- file.path(root, "example")
-out <- file.path(".validation", "gbat-example")
+args <- commandArgs(trailingOnly = TRUE)
+output_root <- if (length(args)) args[1] else file.path(".validation", paste0("gbat-check-", format(Sys.time(), "%Y%m%d-%H%M%S")))
+out <- file.path(output_root, "integrated")
+reference_dir <- file.path(output_root, "upstream")
 expr <- readRDS(file.path(example, "gene_expr.rds"))
 info <- read.table(file.path(example, "gene_info.txt"), header = TRUE)
 # The upstream synthetic example defines its prediction anchor as start.
@@ -33,9 +36,14 @@ upstream <- new.env(parent = globalenv())
 for (f in list.files(file.path(root, "R"), full.names = TRUE)) sys.source(f, envir = upstream)
 set.seed(2718)
 old <- upstream$run_gbat(expr, info, covariates = cov, genotype_dir = example,
-  output_dir = ".validation/gbat-reference", gene_col = "gene_id",
+  output_dir = reference_dir, gene_col = "gene_id",
   plink_path = normalizePath(".validation/tools/plink/plink.exe"), chromosomes = 1:5, num_sv = 3)
 for (chr in as.character(1:5)) {
+  old_p <- as.matrix(read.table(file.path(reference_dir, paste0("cor_chr", chr, ".txt")),
+                               header = TRUE, row.names = 1, check.names = FALSE))
+  new_p <- fit$p_trans[[chr]]
+  attr(new_p, "diagnostics") <- NULL
+  stopifnot(isTRUE(all.equal(new_p, old_p, tolerance = 1e-12)))
   successful <- fit$diagnostics %>% filter(stage == "cvblup", status == "ok") %>% pull(gene)
   genes <- intersect(successful, colnames(fit$blup_results[[chr]]))
   stopifnot(isTRUE(all.equal(unname(fit$blup_results[[chr]][, genes, drop = FALSE]),

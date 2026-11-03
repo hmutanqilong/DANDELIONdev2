@@ -31,7 +31,7 @@ end, and tss or strand.}
 
 \item{gene_col}{Gene identifier column.}
 
-\item{bfile_pattern}{File prefix pattern with a literal {chr} placeholder.}
+\item{bfile_pattern}{File prefix pattern with a literal \code{{chr}} placeholder.}
 
 \item{svs}{Sample-named surrogate variable matrix, or NULL/NA for none.}
 

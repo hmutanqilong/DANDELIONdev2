@@ -118,7 +118,11 @@ pearson_r tables.
 
 The converter aligns target rows by gene ID and retains predictors with
 finite h2g between zero and one and Pearson R > 0.1. Its audit table records
-retention/exclusion reasons. It retains all tested target P values, including
+retention/exclusion reasons and fit_status. Explicit nonconvergence is excluded.
+Legacy files without a convergence flag are marked not_reported: their numeric
+QC can be checked, but an upstream fixed-heritability fallback cannot be
+identified retrospectively. Rerun stage 1 when confirmed convergence is required.
+The converter retains all tested target P values, including
 nonsignificant values; missing tests remain NA. Significant-pair tables alone
 cannot be used as mediation input.
 
@@ -183,3 +187,7 @@ implementation. Public synthetic genotype/expression fixtures are in
 inst/extdata/gbat. Burden values used for the end-to-end demonstration are
 simulated and are not biological evidence. Reproducible validation code and
 results are described in [validation/GBAT_validation_report.md](validation/GBAT_validation_report.md).
+
+A complete executable public-fixture example is installed at
+system.file("examples", "gbat_pipeline.R", package = "DANDELIONdev2").
+Run it with Rscript, passing a PLINK executable and a new output directory.

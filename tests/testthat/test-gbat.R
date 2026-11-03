@@ -207,3 +207,55 @@ test_that("REML errors do not manufacture a heritability or BLUP", {
   expect_false(any(out$h2g$converged))
   expect_identical(out$diagnostics$status, "failed")
 })
+
+test_that("legacy imports preserve all-NA, empty and leading-zero gene IDs", {
+  for (scenario in c("all_na", "empty", "leading_zero")) {
+    x <- gbat_fixture()
+    if (scenario == "all_na") {
+      x$p_trans <- lapply(x$p_trans, function(p) { p[] <- NA_real_; p })
+      x$h2g$h2g[] <- NA_real_
+      x$pearson_r$pearsonR[] <- NA_real_
+    } else if (scenario == "empty") {
+      x$p_trans <- lapply(x$p_trans, function(p) p[, FALSE, drop = FALSE])
+      x$h2g <- x$h2g[FALSE, ]
+      x$pearson_r <- x$pearson_r[FALSE, ]
+    } else {
+      mapping <- setNames(sprintf("%03d", 1:5), x$gene_info$gene_id)
+      x$gene_info$gene_id <- unname(mapping[x$gene_info$gene_id])
+      x$h2g$gene_id <- unname(mapping[x$h2g$gene_id])
+      x$pearson_r$gene <- unname(mapping[x$pearson_r$gene])
+      x$p_trans <- lapply(x$p_trans, function(p) {
+        dimnames(p) <- list(unname(mapping[rownames(p)]), unname(mapping[colnames(p)]))
+        p
+      })
+    }
+    path <- tempfile("gbat-import-")
+    dir.create(path)
+    for (chr in names(x$p_trans)) {
+      p <- x$p_trans[[chr]]
+      write.table(p, file.path(path, paste0("cor_chr", chr, ".txt")), quote = FALSE, col.names = NA)
+      write.table(x$h2g[x$h2g$gene_id %in% colnames(p), ],
+        file.path(path, paste0("chr", chr, "_h2g.txt")), row.names = FALSE, quote = FALSE)
+      write.table(x$pearson_r[x$pearson_r$gene %in% colnames(p), ],
+        file.path(path, paste0("pearsonR_chr", chr, ".txt")), row.names = FALSE, quote = FALSE)
+    }
+    actual <- as_dandelion_input(path, x$gene_info, "gene_id")
+    expected <- as_dandelion_input(x)
+    expect_equal(actual, expected)
+    expect_identical(nrow(actual$p_trans), 3L)
+    unlink(path, recursive = TRUE)
+  }
+})
+
+test_that("explicit nonconvergence cannot pass GBAT conversion", {
+  x <- gbat_fixture()
+  x$h2g$converged <- c(TRUE, FALSE, TRUE)
+  out <- as_dandelion_input(x)
+  expect_false("r1" %in% out$periph_candidates)
+  expect_equal(out$audit$status[out$audit$gene == "r1"], "nonconverged")
+  expect_equal(out$audit$fit_status[out$audit$gene == "r1"], "failed")
+  x$h2g$converged <- NULL
+  out <- as_dandelion_input(x)
+  expect_true("r1" %in% out$periph_candidates)
+  expect_true(all(out$audit$fit_status == "not_reported"))
+})

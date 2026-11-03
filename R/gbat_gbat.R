@@ -13,7 +13,7 @@
 #' @param genotype_dir Directory containing chromosome PLINK BED/BIM/FAM files.
 #' @param output_dir Directory for GBAT results; must not contain prior GBAT outputs.
 #' @param gene_col Gene identifier column in gene_info.
-#' @param bfile_pattern PLINK file prefix pattern containing {chr}.
+#' @param bfile_pattern PLINK file prefix pattern containing `{chr}`.
 #' @param plink_path PLINK 1.9 executable.
 #' @param plink_samples Optional FID/IID keep file.
 #' @param num_sv Number of SVA variables; zero explicitly disables SVA.

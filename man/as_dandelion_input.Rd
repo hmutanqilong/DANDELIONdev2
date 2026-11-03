@@ -21,7 +21,8 @@ the column named by gene_id_col. Inferred from run_gbat results when omitted.}
 
 \item{gene_id_col}{Gene identifier column. Inferred from run_gbat results.}
 
-\item{h2g}{Data frame (or list of frames) with gene_id_col and h2g.}
+\item{h2g}{Data frame (or list of frames) with gene_id_col and h2g;
+an optional logical converged column is honored.}
 
 \item{pearson_r}{Data frame (or list of frames) with gene and pearsonR.}
 }
@@ -32,6 +33,9 @@ Pass these explicitly to \code{\link[=dandelion]{dandelion()}} along with p_burd
 }
 \description{
 Aligns complete target-by-regulator matrices by gene ID and applies predictor
-QC (finite h2g between zero and one, Pearson R > 0.1). It never filters by trans or burden
-significance, and never runs mediation. Missing tests remain NA.
+QC (finite h2g between zero and one, Pearson R > 0.1). It never filters by
+trans or burden significance, and never runs mediation. Missing tests remain
+NA. Explicit FALSE/NA convergence flags exclude predictors. Legacy QC without
+a convergence column is range-checked but marked not_reported in the audit;
+an upstream fixed-heritability fallback cannot be identified from those files.
 }
